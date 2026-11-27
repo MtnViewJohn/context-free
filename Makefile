@@ -168,12 +168,10 @@ uninstall:
 PROJECT_DIR = contextfree-$(PROJECT_VERSION)
 TAR_NAME = contextfree_$(PROJECT_VERSION)+dfsg
 
-tars: # deb-clean
-	tar -cJvf ../$(TAR_NAME).orig.tar.xz --exclude=debian --exclude=src-osx \
-	  --exclude=src-win --exclude=src-agg --exclude=src-scintilla \
-	  --exclude=src-lexilla --exclude=src-mfc --exclude=src-png \
-	  --exclude=src-ffmpeg --exclude=objs --exclude=*xcodeproj \
-          --transform "s,^,$(PROJECT_DIR)/,S" *
+tars: clean deb-clean
+	tar -cJvf ../$(TAR_NAME).orig.tar.xz --exclude=debian --exclude=.git \
+          --exclude=output --exclude=objs \
+          --transform "s,^,$(PROJECT_DIR)/,S" * .*
 	tar -cJvf ../$(TAR_NAME)-$(DEBIAN_VERSION).debian.tar.xz debian/
 
 
