@@ -10,6 +10,7 @@
 #ifndef backwards_h
 #define backwards_h
 
+#include <iterator>
 template<class R>
 struct backwards_t {
     R r;
