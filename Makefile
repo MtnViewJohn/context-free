@@ -1,8 +1,6 @@
 
 all: cfdg
 
-PROJECT_VERSION ?= 3.5.1
-DEBIAN_VERSION ?= 1
 
 
 #
@@ -162,17 +160,6 @@ install: cfdg cfdg.1
 uninstall:
 	-rm -f $(BIN_DIR)/cfdg
 	-rm -f $(MAN_DIR)/man1/cfdg.1
-
-# tar files for Debian package
-
-PROJECT_DIR = contextfree-$(PROJECT_VERSION)
-TAR_NAME = contextfree_$(PROJECT_VERSION)+dfsg
-
-tars: clean deb-clean
-	tar -cJvf ../$(TAR_NAME).orig.tar.xz --exclude=debian --exclude=.git \
-          --exclude=output --exclude=objs \
-          --transform "s,^,$(PROJECT_DIR)/,S" * .*
-	tar -cJvf ../$(TAR_NAME)-$(DEBIAN_VERSION).debian.tar.xz debian/
 
 
 #
