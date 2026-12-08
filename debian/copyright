@@ -4,6 +4,7 @@ Upstream-Contact: John Horigan <john@glyphic.com>
 Source: https://www.contextfreeart.org/index.html
 Files-Excluded: src-agg src-osx src-win src-scintilla
                 src-png src-mfc Context?Free.xcodeproj
+                .gitignore
 
 Files: *
 Copyright:
