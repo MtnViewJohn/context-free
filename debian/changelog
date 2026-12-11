@@ -4,6 +4,7 @@ contextfree (3.5.1+ds-1) unstable; urgency=medium
     - updated Makefile with proper output dependency for bison (Closes: #1154894)
     - changed version from +dfsg to +ds, upstream source is DFSG
       compliant already. We are just deleting Windows/Mac code.
+    - (Closes: #1156804)
   * debian/control:
     - bison build dependence against >=2:3.3 (was >=2:3)
     - update debhelper-compat from 13 to 14
