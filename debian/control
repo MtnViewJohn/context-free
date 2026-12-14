@@ -13,8 +13,8 @@ Build-Depends: debhelper-compat (= 14),
                ffmpeg
 Standards-Version: 4.7.4
 Homepage: https://www.contextfreeart.org/index.html
-Vcs-Browser: https://forge.glyphic.com/john/context-free
-Vcs-Git: https://forge.glyphic.com/john/context-free.git
+Vcs-Browser: https://salsa.debian.org/MtnViewJohn/contextfree
+Vcs-Git: https://salsa.debian.org/MtnViewJohn/contextfree.git -b debian/latest
 
 Package: contextfree
 Architecture: any
