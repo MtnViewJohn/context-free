@@ -360,15 +360,15 @@ aggPixelPainter<pixel_fmt>::draw(const aggCanvas& src, int x, int y)
 aggCanvas::aggCanvas(PixelFormat pixfmt) : Canvas(0, 0) { 
     switch (pixfmt) {
 #ifdef _WIN32
-        case Has_RGB_Color | Gray8_Blend:
+        case WinGray8_Blend:
 #endif
         case Gray8_Blend:   m = std::make_unique<aggPixelPainter<gray_pixel_fmt>>(this); break;
         case RGBA8_Blend:   m = std::make_unique<aggPixelPainter<color32_pixel_fmt>>(this); break;
         case RGB8_Blend:    m = std::make_unique<aggPixelPainter<color24_pixel_fmt>>(this); break;
 #ifdef _WIN32
-        case Has_RGB_Color | RGBA8_Blend:   m = std::make_unique<aggPixelPainter<rgbcolor32_pixel_fmt>>(this); break;
-        case Has_RGB_Color | RGB8_Blend:    m = std::make_unique<aggPixelPainter<rgbcolor24_pixel_fmt>>(this); break;
-        case Has_RGB_Color | Gray16_Blend:
+        case WinRGBA8_Blend:   m = std::make_unique<aggPixelPainter<rgbcolor32_pixel_fmt>>(this); break;
+        case WinRGB8_Blend:    m = std::make_unique<aggPixelPainter<rgbcolor24_pixel_fmt>>(this); break;
+        case WinGray16_Blend:
 #endif
         case Gray16_Blend:  m = std::make_unique<aggPixelPainter<gray16_pixel_fmt>>(this); break;
         case RGBA16_Blend:  m = std::make_unique<aggPixelPainter<color64_pixel_fmt>>(this); break;
@@ -378,11 +378,11 @@ aggCanvas::aggCanvas(PixelFormat pixfmt) : Canvas(0, 0) {
         case RGBA16_Custom_Blend:
             m = std::make_unique<aggPixelPainter<custom64_pixel_fmt>>(this); break;
 #ifdef _WIN32
-        case Has_RGB_Color | RGBA16_Blend:  m = std::make_unique<aggPixelPainter<rgbcolor64_pixel_fmt>>(this); break;
-        case Has_RGB_Color | RGB16_Blend:   m = std::make_unique<aggPixelPainter<rgbcolor48_pixel_fmt>>(this); break;
-        case Has_RGB_Color | RGBA8_Custom_Blend:
+        case WinRGBA16_Blend:  m = std::make_unique<aggPixelPainter<rgbcolor64_pixel_fmt>>(this); break;
+        case WinRGB16_Blend:   m = std::make_unique<aggPixelPainter<rgbcolor48_pixel_fmt>>(this); break;
+        case WinRGBA8_Custom_Blend:
             m = std::make_unique<aggPixelPainter<rgbcustom32_pixel_fmt>>(this); break;
-        case Has_RGB_Color | RGBA16_Custom_Blend:
+        case WinRGBA16_Custom_Blend:
             m = std::make_unique<aggPixelPainter<rgbcustom64_pixel_fmt>>(this); break;
 #endif
         default: break;

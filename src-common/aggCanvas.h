@@ -50,6 +50,17 @@ class aggCanvas : public Canvas {
             RGB16_Blend = RGB8_Blend | Has_16bit_Color,
             RGBA8_Custom_Blend = RGBA8_Blend | Has_Custom_Blend,
             RGBA16_Custom_Blend = RGBA16_Blend | Has_Custom_Blend,
+#ifdef _WIN32
+            // RGB color order formats for libPNG
+            WinGray8_Blend = Gray8_Blend | Has_RGB_Color,
+            WinGray16_Blend = Gray16_Blend | Has_RGB_Color,
+            WinRGB8_Blend = RGB8_Blend | Has_RGB_Color,
+            WinRGB16_Blend = RGB16_Blend | Has_RGB_Color,
+            WinRGBA8_Blend = RGBA8_Blend | Has_RGB_Color,
+            WinRGBA16_Blend = RGBA16_Blend | Has_RGB_Color,
+            WinRGBA8_Custom_Blend = RGBA8_Custom_Blend | Has_RGB_Color,
+            WinRGBA16_Custom_Blend = RGBA16_Custom_Blend | Has_RGB_Color,
+#endif
         };
         static const std::map<PixelFormat, int> BytesPerPixel;
         void start(bool clear, const agg::rgba& bk, int width, int height) override;
