@@ -16,3 +16,6 @@ override_dh_compress:
 
 override_dh_installchangelogs:
 	dh_installchangelogs ChangeLog
+
+override_dh_installexamples:
+	dh_installexamples -Xjson -Xtgz
