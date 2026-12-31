@@ -18,4 +18,4 @@ override_dh_installchangelogs:
 	dh_installchangelogs ChangeLog
 
 override_dh_installexamples:
-	dh_installexamples -Xjson -Xtgz
+	dh_installexamples -Xjson -Xtgz -Xmov -Xpng -X.svg
