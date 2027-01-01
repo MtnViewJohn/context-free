@@ -18,7 +18,14 @@ do
         exit 2
     fi
 done
-./cfdg -a150 -s640x480 --quicktime -vffgh input/mtree.cfdg output/mtree.mov
+ffmpeg  -hide_banner -L
+if [ $? -eq 0 ]
+then
+    ./cfdg -a150 -s640x480 --quicktime -vffgh input/mtree.cfdg output/mtree.mov
+else
+    ./cfdg -a150 -s640x480 -vffgh input/mtree.cfdg output/mtree%f.png
+fi
+
 if [ $? -ne 0 ]
 then
     echo "$file          FAIL: $?"
